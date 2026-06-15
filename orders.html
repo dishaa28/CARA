@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARA - My Orders</title>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"/>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #orders-section { padding: 40px 80px; }
+        .order-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 0.5px solid #f0f0f0;
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .order-id { font-size: 13px; color: #888; }
+        .order-date { font-size: 13px; color: #888; }
+        .order-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-confirmed { background: #d1ecf1; color: #0c5460; }
+        .status-shipped { background: #cce5ff; color: #004085; }
+        .status-delivered { background: #d4edda; color: #155724; }
+        .status-cancelled { background: #f8d7da; color: #721c24; }
+        .order-items { border-top: 0.5px solid #f0f0f0; padding-top: 16px; }
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .order-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .order-item-info { flex: 1; }
+        .order-item-name { font-size: 14px; font-weight: 500; color: #333; }
+        .order-item-qty { font-size: 12px; color: #888; }
+        .order-item-price { font-size: 14px; font-weight: 600; color: #088178; }
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 0.5px solid #f0f0f0;
+            padding-top: 16px;
+            margin-top: 8px;
+        }
+        .order-total { font-size: 16px; font-weight: 700; color: #1a1a2e; }
+        .shipping-info { font-size: 13px; color: #888; }
+        .no-orders {
+            text-align: center;
+            padding: 60px;
+            color: #888;
+        }
+        .no-orders i { font-size: 60px; color: #e0e0e0; margin-bottom: 16px; }
+        .no-orders h3 { margin-bottom: 8px; color: #555; }
+    </style>
+</head>
+<body>
+    <section id="header">
+        <a href="index.html"><img src="images/logo.png" class="logo" alt=""></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li id="nav-login"><a href="login.html" id="nav-auth-btn">Login</a></li>
+                <li id="lg-bag"><a href="cart.html"><i class="far fa-shopping-bag"></i></a></li>
+                <a href="#" id="close"><i class="far fa-times"></i></a>
+            </ul>
+        </div>
+        <div id="mobile">
+            <a href="cart.html"><i class="far fa-shopping-bag"></i></a>
+            <i id="bar" class="fas fa-outdent"></i>
+        </div>
+    </section>
+
+    <section id="page-header" class="about-header">
+        <h2>#my_orders</h2>
+        <p>Track and manage your orders</p>
+    </section>
+
+    <section id="orders-section">
+        <div id="orders-container">
+            <div style="text-align:center;padding:40px;color:#888">Loading orders...</div>
+        </div>
+    </section>
+
+    <footer class="section-p1">
+        <div class="col">
+            <img class="logo" src="images/logo.png" alt="">
+            <h4>Contact</h4>
+            <p><strong>Address: </strong> 562 Wellington Road, Street 32, San Francisco</p>
+            <p><strong>Phone: </strong> +01 2222 365 / (+91) 01 2345 6789</p>
+            <p><strong>Hours: </strong> 10:00 - 18:00, Mon - Sat</p>
+            <div class="follow">
+                <h4>Follow us</h4>
+                <div class="icon">
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-pinterest-p"></i>
+                    <i class="fab fa-youtube"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <h4>About</h4>
+            <a href="about.html">About Us</a>
+            <a href="#">Delivery Information</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+        <div class="col">
+            <h4>Account</h4>
+            <a href="login.html">Sign In</a>
+            <a href="cart.html">View Cart</a>
+            <a href="orders.html">My Orders</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+        <div class="col install">
+            <h4>Install App</h4>
+            <p>From App Store or Google Play</p>
+            <div class="row">
+                <img src="images/pay/app.jpg" alt="">
+                <img src="images/pay/play.jpg" alt="">
+            </div>
+            <p>Secured Payment Gateways</p>
+            <img src="images/pay/pay.png" alt="">
+        </div>
+    </footer>
+
+    <script>
+    async function loadOrders() {
+        const token = localStorage.getItem('cara-token');
+        const container = document.getElementById('orders-container');
+
+        if (!token) {
+            container.innerHTML = `
+                <div class="no-orders">
+                    <i class="fas fa-box-open"></i>
+                    <h3>Please login to view your orders</h3>
+                    <a href="login.html" class="normal" style="display:inline-block;margin-top:16px;padding:10px 24px;background:#088178;color:#fff;border-radius:6px;text-decoration:none">Login</a>
+                </div>`;
+            return;
+        }
+
+        try {
+            const res  = await fetch('/api/orders/mine', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const data = await res.json();
+
+            if (!data.orders || data.orders.length === 0) {
+                container.innerHTML = `
+                    <div class="no-orders">
+                        <i class="fas fa-box-open"></i>
+                        <h3>No orders yet!</h3>
+                        <p>Looks like you haven't placed any orders yet.</p>
+                        <a href="shop.html" style="display:inline-block;margin-top:16px;padding:10px 24px;background:#088178;color:#fff;border-radius:6px;text-decoration:none">Start Shopping</a>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = data.orders.map(order => `
+                <div class="order-card">
+                    <div class="order-header">
+                        <div>
+                            <div class="order-id">Order ID: #${order._id.slice(-8).toUpperCase()}</div>
+                            <div class="order-date">${new Date(order.createdAt).toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' })}</div>
+                        </div>
+                        <span class="order-status status-${order.status}">${order.status}</span>
+                    </div>
+
+                    <div class="order-items">
+                        ${order.items.map(item => `
+                            <div class="order-item">
+                                <img src="${item.image}" alt="${item.name}">
+                                <div class="order-item-info">
+                                    <div class="order-item-name">${item.name}</div>
+                                    <div class="order-item-qty">Quantity: ${item.qty}</div>
+                                </div>
+                                <div class="order-item-price">$${(item.price * item.qty).toFixed(2)}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="order-footer">
+                        <div class="shipping-info">
+                            <i class="fas fa-map-marker-alt" style="color:#088178"></i>
+                            ${order.shippingAddress.fullName}, ${order.shippingAddress.city} - ${order.shippingAddress.pincode}
+                        </div>
+                        <div class="order-total">Total: $${order.total.toFixed(2)}</div>
+                    </div>
+                </div>
+            `).join('');
+
+        } catch (err) {
+            container.innerHTML = '<div style="text-align:center;padding:40px;color:red">Could not load orders. Please try again.</div>';
+        }
+    }
+
+    loadOrders();
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARA - Product</title>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section id="header">
+        <a href="index.html"><img src="images/logo.png" class="logo" alt=""></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a class="active" href="shop.html">Shop</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li id="nav-login"><a href="login.html" id="nav-auth-btn">Login</a></li>
+                <li id="lg-bag"><a href="cart.html"><i class="far fa-shopping-bag"></i></a></li>
+                <a href="#" id="close"><i class="far fa-times"></i></a>
+            </ul>
+        </div>
+        <div id="mobile">
+            <a href="cart.html"><i class="far fa-shopping-bag"></i></a>
+            <i id="bar" class="fas fa-outdent"></i>
+        </div>
+    </section>
+
+    <section id="prodetails" class="section-p1">
+        <div class="single-pro-image">
+            <img src="" width="100%" id="MainImg" alt="">
+            <div class="small-img-group" id="small-imgs"></div>
+        </div>
+
+        <div class="single-pro-details" id="product-details">
+            <p style="color:#888;padding:20px">Loading product...</p>
+        </div>
+    </section>
+
+    <section id="product1" class="section-p1">
+        <h2>Related Products</h2>
+        <p>You might also like</p>
+        <div class="pro-container" id="related-products"></div>
+    </section>
+
+    <section id="newsletter" class="section-p1 section-m1">
+        <div class="newstext">
+            <h4>Sign Up For Newsletter</h4>
+            <p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
+        </div>
+        <div class="form">
+            <input type="text" placeholder="Your email address">
+            <button class="normal">Sign Up</button>
+        </div>
+    </section>
+
+    <footer class="section-p1">
+        <div class="col">
+            <img class="logo" src="images/logo.png" alt="">
+            <h4>Contact</h4>
+            <p><strong>Address: </strong> 562 Wellington Road, Street 32, San Francisco</p>
+            <p><strong>Phone: </strong> +01 2222 365 / (+91) 01 2345 6789</p>
+            <p><strong>Hours: </strong> 10:00 - 18:00, Mon - Sat</p>
+            <div class="follow">
+                <h4>Follow us</h4>
+                <div class="icon">
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-pinterest-p"></i>
+                    <i class="fab fa-youtube"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <h4>About</h4>
+            <a href="about.html">About Us</a>
+            <a href="#">Delivery Information</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+        <div class="col">
+            <h4>Account</h4>
+            <a href="login.html">Sign In</a>
+            <a href="cart.html">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+        <div class="col install">
+            <h4>Install App</h4>
+            <p>From App Store or Google Play</p>
+            <div class="row">
+                <img src="images/pay/app.jpg" alt="">
+                <img src="images/pay/play.jpg" alt="">
+            </div>
+            <p>Secured Payment Gateways</p>
+            <img src="images/pay/pay.png" alt="">
+        </div>
+    </footer>
+
+    <script>
+    async function loadProduct() {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        if (!id) { window.location.href = 'shop.html'; return; }
+
+        try {
+            const res  = await fetch(`/api/products/${id}`);
+            const data = await res.json();
+            if (!data.success) { window.location.href = 'shop.html'; return; }
+
+            const p = data.product;
+            document.title = `CARA - ${p.name}`;
+
+            // Main image
+            document.getElementById('MainImg').src = p.images[0];
+
+            // Thumbnail images
+            document.getElementById('small-imgs').innerHTML = p.images.map((img, i) => `
+                <div class="small-img-col">
+                    <img src="${img}" width="100%" class="small-img" 
+                        style="${i===0 ? 'border:2px solid #088178' : ''}"
+                        onclick="changeImg(this)" alt="">
+                </div>
+            `).join('');
+
+            // Product details
+            document.getElementById('product-details').innerHTML = `
+                <h6>Home / ${p.category}</h6>
+                <h4>${p.name}</h4>
+                <h2>$${p.price}</h2>
+                <div class="star" style="margin:10px 0">
+                    ${'<i class="fas fa-star" style="color:#f5a623"></i>'.repeat(Math.round(p.rating))}
+                    <span style="color:#888;font-size:13px;margin-left:8px">(${p.numReviews} reviews)</span>
+                </div>
+                <select id="size-select" style="padding:10px;border:1px solid #ddd;border-radius:6px;margin-bottom:12px;width:100%">
+                    <option>Select Size</option>
+                    ${p.sizes.map(s => `<option>${s}</option>`).join('')}
+                </select>
+                <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px">
+                    <input type="number" id="qty-input" value="1" min="1" max="${p.stock}"
+                        style="width:70px;padding:10px;border:1px solid #ddd;border-radius:6px">
+                    <button class="normal" onclick="addToCartFromPage('${p._id}','${p.name}',${p.price},'${p.images[0]}')">
+                        Add To Cart
+                    </button>
+                </div>
+                <p style="color:${p.stock > 0 ? '#088178' : 'red'};font-size:13px;margin-bottom:12px">
+                    ${p.stock > 0 ? `✓ In Stock (${p.stock} left)` : '✗ Out of Stock'}
+                </p>
+                <h4>Product Details</h4>
+                <span style="color:#555;line-height:1.7">${p.description}</span>
+                <div style="margin-top:16px;font-size:13px;color:#888">
+                    <p><strong>Brand:</strong> ${p.brand}</p>
+                    <p><strong>Category:</strong> ${p.category}</p>
+                </div>
+            `;
+
+            // Load related products
+            const relRes  = await fetch(`/api/products?category=${p.category}&limit=4`);
+            const relData = await relRes.json();
+            const relContainer = document.getElementById('related-products');
+            relContainer.innerHTML = relData.products
+                .filter(rp => rp._id !== p._id)
+                .slice(0, 4)
+                .map(rp => `
+                    <div class="pro" onclick="window.location.href='sproduct.html?id=${rp._id}'">
+                        <img src="${rp.images[0]}" alt="${rp.name}">
+                        <div class="des">
+                            <span>${rp.brand}</span>
+                            <h5>${rp.name}</h5>
+                            <div class="star">${'<i class="fas fa-star"></i>'.repeat(Math.round(rp.rating))}</div>
+                            <h4>$${rp.price}</h4>
+                        </div>
+                        <a href="#" onclick="event.stopPropagation(); addToCart('${rp._id}','${rp.name}',${rp.price},'${rp.images[0]}'); return false;">
+                            <i class="fal fa-shopping-cart cart"></i>
+                        </a>
+                    </div>
+                `).join('');
+
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    function changeImg(el) {
+        document.getElementById('MainImg').src = el.src;
+        document.querySelectorAll('.small-img').forEach(i => i.style.border = '');
+        el.style.border = '2px solid #088178';
+    }
+
+    function addToCartFromPage(id, name, price, img) {
+        const qty = parseInt(document.getElementById('qty-input').value) || 1;
+        for (let i = 0; i < qty; i++) addToCart(id, name, price, img);
+    }
+
+    loadProduct();
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

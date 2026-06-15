@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARA - Admin Panel</title>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"/>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #admin-wrap { padding: 30px 80px; min-height: 70vh; }
+        @media (max-width: 799px){ #admin-wrap { padding: 20px; } }
+
+        .admin-card {
+            background:#fff; border-radius:12px;
+            box-shadow:0 4px 24px rgba(0,0,0,0.08);
+            padding:32px; max-width:460px; margin:40px auto;
+        }
+        .admin-card h2 { color:#088178; text-align:center; margin-bottom:6px; }
+        .admin-card p.sub { text-align:center; color:#888; font-size:14px; margin-bottom:22px; }
+
+        .field { margin-bottom:16px; }
+        .field label { display:block; font-size:13px; color:#555; margin-bottom:6px; font-weight:600; }
+        .field input, .field select, .field textarea {
+            width:100%; padding:11px 14px; border:1px solid #e0e0e0;
+            border-radius:8px; font-size:14px; font-family:inherit; box-sizing:border-box;
+        }
+        .field textarea { resize:vertical; min-height:70px; }
+        .btn-primary {
+            background:#088178; color:#fff; border:none; padding:12px 20px;
+            border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; width:100%;
+        }
+        .btn-primary:hover { background:#066b63; }
+        .btn-sm {
+            padding:6px 12px; border:none; border-radius:6px; font-size:12px;
+            cursor:pointer; font-weight:600; margin-right:6px;
+        }
+        .btn-edit { background:#e8f5f3; color:#088178; }
+        .btn-del  { background:#fdecea; color:#d33; }
+        .btn-ghost {
+            background:none; border:1px solid #ddd; color:#666; padding:8px 16px;
+            border-radius:8px; cursor:pointer; font-size:13px;
+        }
+
+        #admin-bar {
+            display:flex; justify-content:space-between; align-items:center;
+            margin-bottom:24px; flex-wrap:wrap; gap:12px;
+        }
+        #admin-bar h2 { color:#088178; margin:0; }
+
+        .msg { padding:11px 14px; border-radius:8px; font-size:14px; margin-bottom:16px; display:none; }
+        .msg.show { display:block; }
+        .msg.ok  { background:#e8f5f3; color:#066b63; }
+        .msg.err { background:#fdecea; color:#c0392b; }
+
+        .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+        @media (max-width:599px){ .form-grid { grid-template-columns:1fr; } }
+        .form-grid .full { grid-column:1 / -1; }
+
+        .panel {
+            background:#fff; border-radius:12px; box-shadow:0 4px 24px rgba(0,0,0,0.06);
+            padding:24px; margin-bottom:28px;
+        }
+        .panel h3 { color:#088178; margin-bottom:18px; font-size:18px; }
+
+        table { width:100%; border-collapse:collapse; }
+        th, td { text-align:left; padding:12px 10px; border-bottom:1px solid #f0f0f0; font-size:13px; }
+        th { color:#888; font-weight:600; text-transform:uppercase; font-size:11px; letter-spacing:.5px; }
+        td img { width:42px; height:52px; object-fit:cover; border-radius:6px; }
+        .table-scroll { overflow-x:auto; }
+        .pill { padding:3px 9px; border-radius:20px; font-size:11px; font-weight:600; }
+        .pill.feat { background:#fff4e0; color:#c77700; }
+        .pill.new  { background:#e8f0fe; color:#1a56db; }
+        #editing-note { color:#c77700; font-size:13px; margin-left:8px; display:none; }
+    </style>
+</head>
+<body>
+    <section id="header">
+        <a href="index.html"><img src="images/logo.png" class="logo" alt=""></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li id="lg-bag"><a href="cart.html"><i class="far fa-shopping-bag"></i></a></li>
+                <a href="#" id="close"><i class="far fa-times"></i></a>
+            </ul>
+        </div>
+        <div id="mobile">
+          <a href="cart.html"><i class="far fa-shopping-bag"></i></a>
+          <i id="bar" class="fas fa-outdent"></i>
+        </div>
+    </section>
+
+    <div id="admin-wrap">
+
+        <!-- ===== LOGIN VIEW ===== -->
+        <div id="login-view" class="admin-card">
+            <h2>Admin Login</h2>
+            <p class="sub">Sign in with an admin account to manage products</p>
+            <div id="login-msg" class="msg err"></div>
+            <div class="field">
+                <label>Email</label>
+                <input type="email" id="login-email" placeholder="admin@cara.com" autocomplete="username">
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+            </div>
+            <button class="btn-primary" onclick="adminLogin()">Login</button>
+        </div>
+
+        <!-- ===== DASHBOARD VIEW ===== -->
+        <div id="dash-view" style="display:none;">
+            <div id="admin-bar">
+                <h2><i class="far fa-cog"></i> Product Admin</h2>
+                <div>
+                    <span id="admin-who" style="color:#888; font-size:13px; margin-right:12px;"></span>
+                    <button class="btn-ghost" onclick="adminLogout()">Logout</button>
+                </div>
+            </div>
+
+            <div id="dash-msg" class="msg"></div>
+
+            <!-- Add / Edit form -->
+            <div class="panel">
+                <h3>
+                    <span id="form-title">Add New Product</span>
+                    <span id="editing-note">— editing existing product</span>
+                </h3>
+                <input type="hidden" id="p-id">
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Name *</label>
+                        <input type="text" id="p-name" placeholder="Floral Shirt">
+                    </div>
+                    <div class="field">
+                        <label>Brand *</label>
+                        <input type="text" id="p-brand" placeholder="Cara">
+                    </div>
+                    <div class="field">
+                        <label>Price (₹) *</label>
+                        <input type="number" id="p-price" min="0" placeholder="78">
+                    </div>
+                    <div class="field">
+                        <label>Category *</label>
+                        <select id="p-category">
+                            <option value="men">men</option>
+                            <option value="women">women</option>
+                            <option value="accessories">accessories</option>
+                            <option value="shoes">shoes</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Stock</label>
+                        <input type="number" id="p-stock" min="0" placeholder="50">
+                    </div>
+                    <div class="field">
+                        <label>Image path</label>
+                        <input type="text" id="p-image" placeholder="images/products/f1.jpg">
+                    </div>
+                    <div class="field full">
+                        <label>Description *</label>
+                        <textarea id="p-description" placeholder="Short product description"></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Sizes (comma separated)</label>
+                        <input type="text" id="p-sizes" placeholder="S,M,L,XL">
+                    </div>
+                    <div class="field">
+                        <label>Flags</label>
+                        <div style="display:flex; gap:18px; align-items:center; padding-top:8px;">
+                            <label style="font-weight:400;"><input type="checkbox" id="p-featured"> Featured</label>
+                            <label style="font-weight:400;"><input type="checkbox" id="p-newArrival"> New Arrival</label>
+                        </div>
+                    </div>
+                    <div class="field full" style="display:flex; gap:12px;">
+                        <button class="btn-primary" style="flex:1;" onclick="saveProduct()">
+                            <span id="save-label">Add Product</span>
+                        </button>
+                        <button class="btn-ghost" id="cancel-edit" style="display:none;" onclick="resetForm()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product list -->
+            <div class="panel">
+                <h3>All Products (<span id="count">0</span>)</h3>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th></th><th>Name</th><th>Category</th><th>Price</th>
+                                <th>Stock</th><th>Flags</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-rows">
+                            <tr><td colspan="7" style="text-align:center; color:#aaa; padding:30px;">Loading…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+const TOKEN_KEY = 'cara_token';
+const USER_KEY  = 'cara_user';
+
+function getToken(){ return localStorage.getItem(TOKEN_KEY); }
+function authHeaders(){ return { 'Content-Type':'application/json', 'Authorization':'Bearer '+getToken() }; }
+
+function showMsg(el, text, type){
+    el.textContent = text;
+    el.className = 'msg show ' + type;
+    if (type === 'ok') setTimeout(()=>{ el.className='msg'; }, 3000);
+}
+
+// ── On load: decide which view to show ──
+document.addEventListener('DOMContentLoaded', () => {
+    const user = JSON.parse(localStorage.getItem(USER_KEY) || 'null');
+    if (getToken() && user && user.role === 'admin') {
+        enterDashboard(user);
+    }
+});
+
+// ── Login ──
+async function adminLogin(){
+    const email = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value;
+    const msg = document.getElementById('login-msg');
+    if (!email || !password) return showMsg(msg, 'Email and password required', 'err');
+
+    try {
+        const res = await fetch('/api/auth/login', {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!data.success) return showMsg(msg, data.message || 'Login failed', 'err');
+        if (data.user.role !== 'admin') return showMsg(msg, 'This account is not an admin', 'err');
+
+        localStorage.setItem(TOKEN_KEY, data.token);
+        localStorage.setItem(USER_KEY, JSON.stringify(data.user));
+        enterDashboard(data.user);
+    } catch(e){ showMsg(msg, 'Network error: '+e.message, 'err'); }
+}
+
+function adminLogout(){
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
+    location.reload();
+}
+
+function enterDashboard(user){
+    document.getElementById('login-view').style.display = 'none';
+    document.getElementById('dash-view').style.display = 'block';
+    document.getElementById('admin-who').textContent = 'Logged in as ' + user.email;
+    loadProducts();
+}
+
+// ── Load products ──
+async function loadProducts(){
+    const tbody = document.getElementById('product-rows');
+    try {
+        const res = await fetch('/api/products?limit=100');
+        const data = await res.json();
+        const products = data.products || [];
+        document.getElementById('count').textContent = products.length;
+
+        if (!products.length){
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#aaa;padding:30px;">No products yet — add one above.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = products.map(p => `
+            <tr>
+                <td>${p.images && p.images[0] ? `<img src="${p.images[0]}" alt="" onerror="this.style.display='none'">` : ''}</td>
+                <td><strong>${escapeHtml(p.name)}</strong><br><span style="color:#aaa;font-size:11px;">${escapeHtml(p.brand||'')}</span></td>
+                <td>${escapeHtml(p.category)}</td>
+                <td>₹${p.price}</td>
+                <td>${p.stock ?? 0}</td>
+                <td>
+                    ${p.featured ? '<span class="pill feat">Featured</span> ' : ''}
+                    ${p.newArrival ? '<span class="pill new">New</span>' : ''}
+                </td>
+                <td style="white-space:nowrap;">
+                    <button class="btn-sm btn-edit" onclick='editProduct(${JSON.stringify(JSON.stringify(p))})'>Edit</button>
+                    <button class="btn-sm btn-del" onclick="deleteProduct('${p._id}','${escapeHtml(p.name).replace(/'/g,"")}')">Delete</button>
+                </td>
+            </tr>
+        `).join('');
+    } catch(e){
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#d33;padding:30px;">Failed to load: ${e.message}</td></tr>`;
+    }
+}
+
+function escapeHtml(s){
+    return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ── Save (add or update) ──
+async function saveProduct(){
+    const id = document.getElementById('p-id').value;
+    const msg = document.getElementById('dash-msg');
+
+    const body = {
+        name:        document.getElementById('p-name').value.trim(),
+        brand:       document.getElementById('p-brand').value.trim(),
+        description: document.getElementById('p-description').value.trim(),
+        price:       Number(document.getElementById('p-price').value),
+        category:    document.getElementById('p-category').value,
+        stock:       Number(document.getElementById('p-stock').value) || 0,
+        images:      document.getElementById('p-image').value.trim() ? [document.getElementById('p-image').value.trim()] : [],
+        sizes:       document.getElementById('p-sizes').value.split(',').map(s=>s.trim()).filter(Boolean),
+        featured:    document.getElementById('p-featured').checked,
+        newArrival:  document.getElementById('p-newArrival').checked
+    };
+
+    if (!body.name || !body.brand || !body.description || !body.price || !body.category)
+        return showMsg(msg, 'Name, brand, description, price and category are required', 'err');
+
+    const url = id ? '/api/products/'+id : '/api/products';
+    const method = id ? 'PUT' : 'POST';
+
+    try {
+        const res = await fetch(url, { method, headers: authHeaders(), body: JSON.stringify(body) });
+        const data = await res.json();
+        if (!data.success){
+            if (res.status === 401) return sessionExpired();
+            return showMsg(msg, data.message || 'Save failed', 'err');
+        }
+        showMsg(msg, id ? 'Product updated ✓' : 'Product added ✓', 'ok');
+        resetForm();
+        loadProducts();
+    } catch(e){ showMsg(msg, 'Network error: '+e.message, 'err'); }
+}
+
+// ── Edit ──
+function editProduct(pJson){
+    const p = JSON.parse(pJson);
+    document.getElementById('p-id').value = p._id;
+    document.getElementById('p-name').value = p.name || '';
+    document.getElementById('p-brand').value = p.brand || '';
+    document.getElementById('p-description').value = p.description || '';
+    document.getElementById('p-price').value = p.price || '';
+    document.getElementById('p-category').value = p.category || 'men';
+    document.getElementById('p-stock').value = p.stock ?? '';
+    document.getElementById('p-image').value = (p.images && p.images[0]) || '';
+    document.getElementById('p-sizes').value = (p.sizes || []).join(',');
+    document.getElementById('p-featured').checked = !!p.featured;
+    document.getElementById('p-newArrival').checked = !!p.newArrival;
+
+    document.getElementById('form-title').textContent = 'Edit Product';
+    document.getElementById('editing-note').style.display = 'inline';
+    document.getElementById('save-label').textContent = 'Update Product';
+    document.getElementById('cancel-edit').style.display = 'inline-block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetForm(){
+    ['p-id','p-name','p-brand','p-description','p-price','p-stock','p-image','p-sizes'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('p-category').value = 'men';
+    document.getElementById('p-featured').checked = false;
+    document.getElementById('p-newArrival').checked = false;
+    document.getElementById('form-title').textContent = 'Add New Product';
+    document.getElementById('editing-note').style.display = 'none';
+    document.getElementById('save-label').textContent = 'Add Product';
+    document.getElementById('cancel-edit').style.display = 'none';
+}
+
+// ── Delete ──
+async function deleteProduct(id, name){
+    if (!confirm(`Delete "${name}"? This cannot be undone.`)) return;
+    const msg = document.getElementById('dash-msg');
+    try {
+        const res = await fetch('/api/products/'+id, { method:'DELETE', headers: authHeaders() });
+        const data = await res.json();
+        if (!data.success){
+            if (res.status === 401) return sessionExpired();
+            return showMsg(msg, data.message || 'Delete failed', 'err');
+        }
+        showMsg(msg, 'Product deleted ✓', 'ok');
+        loadProducts();
+    } catch(e){ showMsg(msg, 'Network error: '+e.message, 'err'); }
+}
+
+function sessionExpired(){
+    alert('Session expired. Please log in again.');
+    adminLogout();
+}
+</script>
+</body>
+</html>

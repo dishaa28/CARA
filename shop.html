@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> CARA - Shop </title>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #shop-filters {
+            display: flex;
+            gap: 10px;
+            padding: 20px 80px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1.5px solid #088178;
+            border-radius: 20px;
+            background: transparent;
+            color: #088178;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all .2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: #088178;
+            color: #fff;
+        }
+        #search-bar {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 6px 14px;
+            gap: 8px;
+        }
+        #search-bar input {
+            border: none;
+            outline: none;
+            font-size: 13px;
+            width: 180px;
+        }
+        #search-bar i { color: #088178; }
+        #shop-count {
+            padding: 0 80px 10px;
+            color: #888;
+            font-size: 14px;
+        }
+        .no-products {
+            text-align: center;
+            padding: 60px;
+            width: 100%;
+            color: #888;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <section id="header">
+        <a href="index.html"><img src="images/logo.png" class="logo" alt=""></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a class="active" href="shop.html">Shop</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li id="nav-login"><a href="login.html" id="nav-auth-btn">Login</a></li>
+                <li id="lg-bag"><a href="cart.html"><i class="far fa-shopping-bag"></i></a></li>
+                <a href="#" id="close"><i class="far fa-times"></i></a>
+            </ul>
+        </div>
+        <div id="mobile">
+            <a href="cart.html"><i class="far fa-shopping-bag"></i></a>
+            <i id="bar" class="fas fa-outdent"></i>
+        </div>
+    </section>
+
+    <section id="page-header">
+        <h2>#stayhome</h2>
+        <p>Save more with coupons & up to 70% off!</p>
+    </section>
+
+    <!-- Filters & Search -->
+    <div id="shop-filters">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+        <button class="filter-btn" onclick="filterProducts('men', this)">Men</button>
+        <button class="filter-btn" onclick="filterProducts('women', this)">Women</button>
+        <button class="filter-btn" onclick="filterProducts('accessories', this)">Accessories</button>
+        <div id="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search-input" placeholder="Search products..." oninput="searchProducts()">
+        </div>
+    </div>
+
+    <p id="shop-count"></p>
+
+    <section id="product1" class="section-p1">
+        <div class="pro-container" id="shop-products">
+            <div style="text-align:center;padding:40px;width:100%;color:#888">Loading products...</div>
+        </div>
+    </section>
+
+    <section id="pagination" class="section-p1">
+        <div id="pagination-btns" style="display:flex;gap:8px;justify-content:center"></div>
+    </section>
+
+    <section id="newsletter" class="section-p1 section-m1">
+        <div class="newstext">
+            <h4>Sign Up For Newsletter</h4>
+            <p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
+        </div>
+        <div class="form">
+            <input type="text" placeholder="Your email address">
+            <button class="normal">Sign Up</button>
+        </div>
+    </section>
+
+    <footer class="section-p1">
+        <div class="col">
+            <img class="logo" src="images/logo.png" alt="">
+            <h4>Contact</h4>
+            <p><strong>Address: </strong> 562 Wellington Road, Street 32, San Francisco</p>
+            <p><strong>Phone: </strong> +01 2222 365 / (+91) 01 2345 6789</p>
+            <p><strong>Hours: </strong> 10:00 - 18:00, Mon - Sat</p>
+            <div class="follow">
+                <h4>Follow us</h4>
+                <div class="icon">
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-pinterest-p"></i>
+                    <i class="fab fa-youtube"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <h4>About</h4>
+            <a href="about.html">About Us</a>
+            <a href="#">Delivery Information</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+        <div class="col">
+            <h4>Account</h4>
+            <a href="login.html">Sign In</a>
+            <a href="cart.html">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+        <div class="col install">
+            <h4>Install App</h4>
+            <p>From App Store or Google Play</p>
+            <div class="row">
+                <img src="images/pay/app.jpg" alt="">
+                <img src="images/pay/play.jpg" alt="">
+            </div>
+            <p>Secured Payment Gateways</p>
+            <img src="images/pay/pay.png" alt="">
+        </div>
+    </footer>
+
+    <script>
+        let currentPage = 1;
+        let currentCategory = 'all';
+        let searchTimeout;
+        const limit = 8;
+
+        async function loadShopProducts(page = 1, category = 'all', search = '') {
+            const container = document.getElementById('shop-products');
+            const countEl   = document.getElementById('shop-count');
+            container.innerHTML = '<div style="text-align:center;padding:40px;width:100%;color:#888">Loading...</div>';
+
+            let url = `/api/products?page=${page}&limit=${limit}`;
+            if (category !== 'all') url += `&category=${category}`;
+            if (search) url += `&search=${encodeURIComponent(search)}`;
+
+            try {
+                const res  = await fetch(url);
+                const data = await res.json();
+
+                if (!data.products || data.products.length === 0) {
+                    container.innerHTML = '<div class="no-products">No products found 😕</div>';
+                    countEl.textContent = '';
+                    document.getElementById('pagination-btns').innerHTML = '';
+                    return;
+                }
+
+                countEl.textContent = `Showing ${data.products.length} of ${data.total} products`;
+
+                container.innerHTML = data.products.map(p => `
+                    <div class="pro" onclick="window.location.href='sproduct.html?id=${p._id}'">
+                        <img src="${p.images[0]}" alt="${p.name}">
+                        <div class="des">
+                            <span>${p.brand}</span>
+                            <h5>${p.name}</h5>
+                            <div class="star">
+                                ${'<i class="fas fa-star"></i>'.repeat(Math.round(p.rating))}
+                            </div>
+                            <h4>$${p.price}</h4>
+                        </div>
+                        <a href="#" onclick="event.stopPropagation(); addToCart('${p._id}','${p.name}',${p.price},'${p.images[0]}'); return false;">
+                            <i class="fal fa-shopping-cart cart"></i>
+                        </a>
+                    </div>
+                `).join('');
+
+                // Pagination
+                const paginationEl = document.getElementById('pagination-btns');
+                paginationEl.innerHTML = '';
+                for (let i = 1; i <= data.totalPages; i++) {
+                    const btn = document.createElement('a');
+                    btn.href = '#';
+                    btn.textContent = i;
+                    btn.style.cssText = `padding:6px 14px;border:1px solid #088178;border-radius:4px;color:${i === page ? '#fff' : '#088178'};background:${i === page ? '#088178' : 'transparent'};`;
+                    btn.onclick = (e) => {
+                        e.preventDefault();
+                        currentPage = i;
+                        loadShopProducts(i, currentCategory, document.getElementById('search-input').value);
+                    };
+                    paginationEl.appendChild(btn);
+                }
+            } catch (err) {
+                container.innerHTML = '<div class="no-products">Could not load products. Is the server running?</div>';
+            }
+        }
+
+        function filterProducts(category, btn) {
+            currentCategory = category;
+            currentPage = 1;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            loadShopProducts(1, category, document.getElementById('search-input').value);
+        }
+
+        function searchProducts() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                currentPage = 1;
+                loadShopProducts(1, currentCategory, document.getElementById('search-input').value);
+            }, 400);
+        }
+
+        loadShopProducts();
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Render Blueprint — deploys the CARA backend (which also serves the frontend)
+services:
+  - type: web
+    name: cara-ecommerce
+    env: node
+    region: singapore
+    plan: free
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && node server.js
+    envVars:
+      - key: MONGO_URI
+        sync: false        # set this in the Render dashboard (your Atlas string)
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_VERSION
+        value: 20

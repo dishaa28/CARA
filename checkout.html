@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARA - Checkout</title>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"/>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #checkout-section {
+            display: flex;
+            gap: 30px;
+            padding: 40px 80px;
+            flex-wrap: wrap;
+        }
+        .checkout-left {
+            flex: 1;
+            min-width: 300px;
+        }
+        .checkout-right {
+            width: 340px;
+        }
+        .checkout-box {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+        .checkout-box h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: #1a1a2e;
+            border-bottom: 2px solid #088178;
+            padding-bottom: 8px;
+        }
+        .form-row {
+            display: flex;
+            gap: 12px;
+        }
+        .form-group {
+            margin-bottom: 14px;
+            flex: 1;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border .2s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #088178;
+        }
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all .2s;
+        }
+        .payment-option:hover, .payment-option.selected {
+            border-color: #088178;
+            background: #f0faf9;
+        }
+        .payment-option input { width: auto; margin: 0; }
+        .payment-option label {
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 0.5px solid #f0f0f0;
+        }
+        .order-item img {
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .order-item-name {
+            flex: 1;
+            font-size: 13px;
+            color: #333;
+        }
+        .order-item-price {
+            font-size: 14px;
+            font-weight: 600;
+            color: #088178;
+        }
+        .order-total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #555;
+        }
+        .order-total-row.total {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a2e;
+            border-top: 2px solid #f0f0f0;
+            margin-top: 8px;
+            padding-top: 12px;
+        }
+        .place-order-btn {
+            width: 100%;
+            padding: 15px;
+            background: #088178;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: background .2s;
+        }
+        .place-order-btn:hover { background: #066b63; }
+        .success-box {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+        }
+        .success-box i {
+            font-size: 60px;
+            color: #088178;
+            margin-bottom: 16px;
+        }
+        .success-box h2 { color: #088178; margin-bottom: 8px; }
+        .success-box p { color: #888; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<section id="header">
+    <a href="index.html"><img src="images/logo.png" class="logo" alt=""></a>
+    <div>
+        <ul id="navbar">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li id="nav-login"><a href="login.html" id="nav-auth-btn">Login</a></li>
+            <li id="lg-bag"><a href="cart.html"><i class="far fa-shopping-bag"></i></a></li>
+            <a href="#" id="close"><i class="far fa-times"></i></a>
+        </ul>
+    </div>
+    <div id="mobile">
+        <a href="cart.html"><i class="far fa-shopping-bag"></i></a>
+        <i id="bar" class="fas fa-outdent"></i>
+    </div>
+</section>
+
+<section id="page-header" class="about-header">
+    <h2>#checkout</h2>
+    <p>Complete your order</p>
+</section>
+
+<div id="checkout-section">
+    <!-- Left: Forms -->
+    <div class="checkout-left">
+
+        <!-- Success message (hidden until order placed) -->
+        <div class="success-box" id="success-box">
+            <i class="fas fa-check-circle"></i>
+            <h2>Order Placed!</h2>
+            <p>Thank you for shopping with CARA. Your order has been received!</p>
+            <button class="place-order-btn" style="width:auto;padding:12px 32px" onclick="window.location.href='index.html'">
+                Continue Shopping
+            </button>
+        </div>
+
+        <!-- Shipping form -->
+        <div class="checkout-box" id="shipping-form">
+            <h3><i class="fas fa-map-marker-alt" style="color:#088178;margin-right:8px"></i>Shipping Address</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="phone" placeholder="10-digit number">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Address</label>
+                <input type="text" id="address" placeholder="Street address, area">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>City</label>
+                    <input type="text" id="city" placeholder="City">
+                </div>
+                <div class="form-group">
+                    <label>PIN Code</label>
+                    <input type="text" id="pincode" placeholder="6-digit PIN">
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="checkout-box" id="payment-form">
+            <h3><i class="fas fa-credit-card" style="color:#088178;margin-right:8px"></i>Payment Method</h3>
+            <div class="payment-option selected" onclick="selectPayment('cod', this)">
+                <input type="radio" name="payment" value="cod" checked>
+                <label><i class="fas fa-money-bill-wave" style="color:#088178"></i> Cash on Delivery</label>
+            </div>
+            <div class="payment-option" onclick="selectPayment('razorpay', this)">
+                <input type="radio" name="payment" value="razorpay">
+                <label><i class="fas fa-bolt" style="color:#088178"></i> Pay Online (Razorpay)</label>
+            </div>
+        </div>
+
+        <button class="place-order-btn" onclick="placeOrder()">
+            <i class="fas fa-lock" style="margin-right:8px"></i>Place Order
+        </button>
+    </div>
+
+    <!-- Right: Order summary -->
+    <div class="checkout-right">
+        <div class="checkout-box">
+            <h3><i class="fas fa-shopping-bag" style="color:#088178;margin-right:8px"></i>Order Summary</h3>
+            <div id="checkout-items"></div>
+            <div class="order-total-row">
+                <span>Subtotal</span>
+                <span id="checkout-subtotal">$0.00</span>
+            </div>
+            <div class="order-total-row">
+                <span>Shipping</span>
+                <span>Free</span>
+            </div>
+            <div class="order-total-row total">
+                <span>Total</span>
+                <span id="checkout-total">$0.00</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let selectedPayment = 'cod';
+
+function selectPayment(method, el) {
+    selectedPayment = method;
+    document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    el.querySelector('input').checked = true;
+}
+
+// Load cart summary
+function loadCheckoutSummary() {
+    const cart = JSON.parse(localStorage.getItem('cara-cart') || '[]');
+    const itemsEl = document.getElementById('checkout-items');
+    const subtotalEl = document.getElementById('checkout-subtotal');
+    const totalEl = document.getElementById('checkout-total');
+
+    if (cart.length === 0) {
+        itemsEl.innerHTML = '<p style="color:#888;font-size:14px">Your cart is empty</p>';
+        return;
+    }
+
+    itemsEl.innerHTML = cart.map(item => `
+        <div class="order-item">
+            <img src="${item.img}" alt="${item.name}">
+            <div class="order-item-name">${item.name} <br><small style="color:#888">x${item.qty}</small></div>
+            <div class="order-item-price">$${(item.price * item.qty).toFixed(2)}</div>
+        </div>
+    `).join('');
+
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    subtotalEl.textContent = `$${total.toFixed(2)}`;
+    totalEl.textContent = `$${total.toFixed(2)}`;
+}
+
+async function placeOrder() {
+    const user  = JSON.parse(localStorage.getItem('cara-user') || 'null');
+    const token = localStorage.getItem('cara-token');
+    const cart  = JSON.parse(localStorage.getItem('cara-cart') || '[]');
+
+    if (!user || !token) {
+        alert('Please login first to place an order!');
+        window.location.href = 'login.html';
+        return;
+    }
+
+    if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+    }
+
+    const fullName = document.getElementById('fullName').value.trim();
+    const phone    = document.getElementById('phone').value.trim();
+    const address  = document.getElementById('address').value.trim();
+    const city     = document.getElementById('city').value.trim();
+    const pincode  = document.getElementById('pincode').value.trim();
+
+    if (!fullName || !phone || !address || !city || !pincode) {
+        alert('Please fill in all shipping details!');
+        return;
+    }
+
+    try {
+        const res = await fetch('/api/orders', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                items: cart.map(i => ({ product: i.id, qty: i.qty })),
+                shippingAddress: { fullName, phone, address, city, pincode },
+                paymentMethod: selectedPayment
+            })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+            // Clear cart
+            localStorage.removeItem('cara-cart');
+            // Show success
+            document.getElementById('shipping-form').style.display = 'none';
+            document.getElementById('payment-form').style.display = 'none';
+            document.querySelector('.place-order-btn').style.display = 'none';
+            document.getElementById('success-box').style.display = 'block';
+        } else {
+            alert(data.message || 'Something went wrong!');
+        }
+    } catch (err) {
+        alert('Could not place order. Please try again.');
+    }
+}
+
+loadCheckoutSummary();
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
