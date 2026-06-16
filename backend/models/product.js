@@ -5,7 +5,7 @@ const productSchema = new mongoose.Schema({
   brand:       { type: String, required: true },
   description: { type: String, required: true },
   price:       { type: Number, required: true, min: 0 },
-  category:    { type: String, required: true, enum: ['men', 'women', 'accessories', 'shoes'] },
+  category:    { type: String, required: true, enum: ['men', 'women'] },
   images:      [{ type: String }],          // array of image URLs
   sizes:       [{ type: String }],          // ['S','M','L','XL','XXL']
   stock:       { type: Number, default: 0 },
